@@ -1,0 +1,10 @@
+frontend
+fraud_model.pkl
+fraud_ledger.json
+model_governance_ledger.json
+models/
+__pycache__/
+*.pyc
+.git
+.venv
+venv/
