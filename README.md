@@ -1,8 +1,16 @@
 # 🛡️ Cyber Fraud Detection System
 
+![CI](https://github.com/Am-berneal/Intelligent-Fraud-Detection-Engine-Using-Behavioral-Transaction-Analysis/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.11-blue)
+![React](https://img.shields.io/badge/react-18-61DAFB)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Tests](https://img.shields.io/badge/tests-16%20passing-brightgreen)
+
 A fraud/cyber-risk scoring system with a Flask + scikit-learn backend and a React frontend — built for the ISB Hackathon. Scores a transaction, explains *why* in plain English, records every HIGH-risk verdict and every model training run in a tamper-evident hash chain, and flags when live traffic looks statistically different from what the model was trained on.
 
 **Stack:** Flask · scikit-learn (RandomForest) · pandas/numpy · React (Vite) · Tailwind CSS · Docker · GitHub Actions CI · pytest
+
+> The CI badge above only turns green once this repo is pushed to GitHub and the workflow has run at least once — see [CI/CD Pipeline](#cicd-pipeline) for what's actually been verified versus what's expected to work.
 
 ---
 
@@ -29,6 +37,7 @@ A fraud/cyber-risk scoring system with a Flask + scikit-learn backend and a Reac
 - [Scope](#scope)
 - [Troubleshooting](#troubleshooting)
 - [Notes](#notes)
+- [License](#license)
 
 ---
 
@@ -393,3 +402,7 @@ PR-AUC is reported alongside accuracy because accuracy alone is misleading on an
 - The model, both ledgers, and feature-drift statistics all reset fresh every time `Code.py` is run (synthetic data, so this is fast and deterministic via `random_state=42`). Each run also saves a new versioned file under `models/` — old versions aren't deleted automatically.
 - `is_night`, `new_device`, `vpn`, and `email_is_disposable` must each be `0` or `1`. `ip_risk_score` is `0`–`100`.
 - `make clean` removes all generated artifacts (`fraud_model.pkl`, both ledger JSON files, `models/`) to start completely fresh.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Built for the ISB Hackathon; the synthetic dataset, model, and ledgers are demo artifacts, not production financial infrastructure.
